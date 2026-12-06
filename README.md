@@ -8,6 +8,10 @@
 PC installed with SCILAB. 
 
 # PROGRAM: 
+
+1. Direct Method
+
+
 clc;
 clear;
 clf;
@@ -48,10 +52,50 @@ plot2d3(k, ph);
 title("Phase Spectrum");
 xlabel("k"); ylabel("Phase (rad)");
 
+2. FFT method 
+
+clc;
+clear;
+close;
+
+// Input sequence
+xn = [1 2 3 4 4 3 2 1];
+N = length(xn);
+n = 0:N-1;
+
+// FFT
+Xk = fft(xn);
+
+// Magnitude and Phase
+mag = abs(Xk);
+ph = atan(imag(Xk), real(Xk));   // phase
+
+// IFFT
+y = ifft(Xk);
+
+subplot(2,2,2);
+plot2d3(n, mag);
+title('Magnitude Spectrum');
+xlabel('k'); ylabel('Magnitude');
+
+subplot(2,2,3);
+plot2d3(n, ph);
+title('Phase Spectrum');
+xlabel('k'); ylabel('Phase (radians)');
+
+
 
 # OUTPUT: 
+
+Direct Method :
+
+
 <img width="1908" height="1010" alt="image" src="https://github.com/user-attachments/assets/5c4db685-8a5c-48a3-ba03-897885cc02ba" />
 
+FFT Method :
+
+
+<img width="756" height="707" alt="image" src="https://github.com/user-attachments/assets/172c5d45-38f9-473f-80f5-99edfc8f6973" />
 
 # RESULT: 
 Thus, the DFT and FFT of a given sequence in SCILAB is executed and the output is verified 
